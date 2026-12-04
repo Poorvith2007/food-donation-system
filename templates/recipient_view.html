@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+    <h2>Available Donations</h2>
+</div>
+
+{% if donations %}
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Food Type</th>
+                <th>Quantity</th>
+                <th>Donor</th>
+                <th>Pickup Address</th>
+                <th>Expires</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in donations %}
+            <tr>
+                <td><strong>{{ d.food_type }}</strong></td>
+                <td>{{ d.quantity }}</td>
+                <td>{{ d.donor_name }}</td>
+                <td>{{ d.pickup_address }}</td>
+                <td>{{ d.expiry_time }}</td>
+                <td>
+                    <form method="POST" action="{{ url_for('request_donation', donation_id=d.id) }}" style="display: flex; gap: 8px;">
+                        <input type="number" name="recipient_id" placeholder="ID" required style="width: 70px; padding: 6px; border: 1px solid #e2e8f0; border-radius: 4px; background: #f8fafc;">
+                        <button class="btn btn-primary btn-sm" type="submit">Request</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% else %}
+<div style="background: white; padding: 40px; text-align: center; border-radius: 12px; border: 1px solid #e2e8f0;">
+    <p style="color: #64748b;">No donations available right now. Check back later.</p>
+</div>
+{% endif %}
+{% endblock %}

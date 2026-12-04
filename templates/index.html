@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="hero">
+    <h1>Connecting Surplus Food with Communities in Need</h1>
+    <p class="lead">A centralized platform for donors, NGOs, and administrators to manage food distribution efficiently and transparently.</p>
+    <div class="hero-actions">
+        <a href="{{ url_for('donor_register') }}" class="btn btn-primary">Become a Donor</a>
+        <a href="{{ url_for('recipient_view') }}" class="btn btn-secondary">Find Available Food</a>
+    </div>
+</div>
+
+<div class="features">
+    <div class="feature-card">
+        <div class="feature-icon icon-donor"></div>
+        <h3>For Donors</h3>
+        <p>Easily list surplus food from your restaurant, event, or household. Provide pickup details and track the impact of your contribution.</p>
+    </div>
+    
+    <div class="feature-card">
+        <div class="feature-icon icon-recipient"></div>
+        <h3>For Recipients</h3>
+        <p>Browse real-time listings of available food. Request items securely and coordinate pickups directly with verified donors.</p>
+    </div>
+    
+    <div class="feature-card">
+        <div class="feature-icon icon-admin"></div>
+        <h3>Admin Oversight</h3>
+        <p>Monitor all donations and requests. Approve distributions to ensure food safety, transparency, and effective community impact.</p>
+    </div>
+</div>
+{% endblock %}

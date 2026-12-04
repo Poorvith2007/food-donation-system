@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="form-container">
+    <h2>Add Food Donation</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label>Select Donor</label>
+            <select name="donor_id" required>
+                {% for d in donors %}
+                    <option value="{{ d.id }}">{{ d.name }} (ID: {{ d.id }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="form-group">
+            <label>Food Type</label>
+            <input type="text" name="food_type" required placeholder="E.g., Cooked Rice, Bread, Packaged Snacks">
+        </div>
+        <div class="form-group">
+            <label>Quantity</label>
+            <input type="text" name="quantity" required placeholder="E.g., 5 kg, 10 boxes">
+        </div>
+        <div class="form-group">
+            <label>Pickup Address</label>
+            <input type="text" name="pickup_address" required placeholder="Full address for pickup">
+        </div>
+        <div class="form-group">
+            <label>Expiry Time</label>
+            <input type="datetime-local" name="expiry_time" required>
+        </div>
+        <button class="btn btn-primary" type="submit" style="width: 100%;">Publish Donation</button>
+    </form>
+</div>
+{% endblock %}

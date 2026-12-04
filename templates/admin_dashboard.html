@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+    <h2>Admin Dashboard</h2>
+</div>
+
+<h3 style="margin-top: 30px;">All Donations</h3>
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Food</th>
+                <th>Qty</th>
+                <th>Donor</th>
+                <th>Status</th>
+                <th>Recipient</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for d in donations %}
+            <tr>
+                <td>{{ d.id }}</td>
+                <td><strong>{{ d.food_type }}</strong></td>
+                <td>{{ d.quantity }}</td>
+                <td>{{ d.donor_name }}</td>
+                <td><span class="badge badge-{{ d.status }}">{{ d.status }}</span></td>
+                <td>{{ d.recipient_name or "—" }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<h3 style="margin-top: 40px;">Requests</h3>
+<div class="table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Recipient</th>
+                <th>Food</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for r in requests %}
+            <tr>
+                <td>{{ r.id }}</td>
+                <td>{{ r.recipient_name }}</td>
+                <td><strong>{{ r.food_type }}</strong></td>
+                <td>
+                    <span class="badge {% if r.status == 'pending' %}badge-requested{% elif r.status == 'approved' %}badge-distributed{% else %}badge-available{% endif %}">
+                        {{ r.status }}
+                    </span>
+                </td>
+                <td>
+                    {% if r.status == "pending" %}
+                    <form method="POST" action="{{ url_for('approve_request', request_id=r.id) }}">
+                        <button class="btn btn-primary btn-sm" type="submit">Approve</button>
+                    </form>
+                    {% else %}
+                    <span style="color: #64748b;">—</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}
